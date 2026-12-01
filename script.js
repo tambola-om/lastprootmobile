@@ -490,16 +490,16 @@ class PromptGenerator {
 
         this.userData = {
             country: countryKey,
-            leftPalmColor: document.getElementById('leftPalmColor').value,
-            rightPalmColor: document.getElementById('rightPalmColor').value,
-            leftPalmColorName: this.getColorName(document.getElementById('leftPalmColor').value),
-            rightPalmColorName: this.getColorName(document.getElementById('rightPalmColor').value),
-            startingOutfit: {
-                top: document.getElementById('startingTop').value,
-                bottom: document.getElementById('startingBottom').value,
-                details: document.getElementById('startingDetails').value
-            },
-            finalOutfit: document.getElementById('finalOutfitDescription').value,
+          leftPalmColor: document.getElementById('leftPalmColor')?.value || '#ff0000',
+rightPalmColor: document.getElementById('rightPalmColor')?.value || '#000000',
+leftPalmColorName: this.getColorName(document.getElementById('leftPalmColor')?.value || '#ff0000'),
+rightPalmColorName: this.getColorName(document.getElementById('rightPalmColor')?.value || '#000000'),
+startingOutfit: {
+    top: document.getElementById('startingTop')?.value || '',
+    bottom: document.getElementById('startingBottom')?.value || '',
+    details: document.getElementById('startingDetails')?.value || ''
+},
+finalOutfit: document.getElementById('finalOutfitDescription')?.value || '',
             naturalHair: document.getElementById('naturalHair')?.value || 'bruns',
             enableFluo: document.getElementById('enableFluo')?.checked || false,
             fluoColor: document.getElementById('fluoColor')?.value || 'rose fluo',
@@ -732,11 +732,9 @@ COULEURS ANNONÇATRICES (RESTENT VISIBLES EN PERMANENCE) :
 - La peinture reste INTACTE et VIBRANTE du début à la fin
 - Même quand elle danse, les paumes colorées sont TOUJOURS visibles
 
-TENUE DE DÉPART (SERA COMPLÈTEMENT REMPLACÉE) :
-- Haut : ${this.userData.startingOutfit.top}
-- Bas : ${this.userData.startingOutfit.bottom}
-- Détails : ${this.userData.startingOutfit.details}
-- Cheveux dans leur couleur naturelle : ${this.userData.naturalHair}
+${this.userData.startingOutfit.top ? `TENUE DE DÉPART (SERA COMPLÈTEMENT REMPLACÉE) :
+- Haut : ${this.userData.startingOutfit.top}${this.userData.startingOutfit.bottom ? `\n- Bas : ${this.userData.startingOutfit.bottom}` : ''}${this.userData.startingOutfit.details ? `\n- Détails : ${this.userData.startingOutfit.details}` : ''}
+- Cheveux dans leur couleur naturelle : ${this.userData.naturalHair}` : `Cheveux dans leur couleur naturelle : ${this.userData.naturalHair}`}
 
 DANSE AVANT TRANSFORMATION - MOUVEMENTS PRÉCIS :
 La personne exécute une danse ${country.dance} sensuelle et ${seductionPhrase} :
