@@ -34,7 +34,24 @@
                     </div>
                 </div>
 
-
+                <!-- SECTION UPLOAD -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-camera"></i>
+                        <h3>IMAGE DE RÉFÉRENCE</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Cliquez ou glissez votre photo</p>
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="#" alt="Aperçu">
+                            <button class="remove-btn" id="removeImage"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- SECTION COULEURS -->
                 <div class="card">
@@ -56,6 +73,19 @@
                         <button class="btn secondary" id="suggestColors">
                             <i class="fas fa-magic"></i> Suggérer couleurs
                         </button>
+                    </div>
+                </div>
+
+                <!-- SECTION TENUE DÉPART -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>TENUE DE DÉPART</h3>
+                    </div>
+                    <div class="card-body">
+                        <input type="text" id="startingTop" placeholder="Haut" value="petit top blanc" class="outfit-input">
+                        <input type="text" id="startingBottom" placeholder="Bas" value="short en jean" class="outfit-input">
+                        <input type="text" id="startingDetails" placeholder="Détails" value="pieds nus" class="outfit-input">
                     </div>
                 </div>
 
