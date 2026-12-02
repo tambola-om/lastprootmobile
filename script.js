@@ -436,14 +436,7 @@ generateAdvancedEffects() {
                 mains: document.getElementById('gesteMains')?.checked || false,
                 cheveux: document.getElementById('gesteCheveux')?.checked || false
             },
-            effects: {
-                confettis: document.getElementById('effectConfettis')?.checked || false,
-                poudre: document.getElementById('effectPoudre')?.checked || false,
-                petales: document.getElementById('effectPétales')?.checked || false,
-                fumee: document.getElementById('effectFumee')?.checked || false,
-                lumieres: document.getElementById('effectLumières')?.checked || false,
-                paillettes: document.getElementById('effectPaillettes')?.checked || false
-            },
+     
             customDecor: {
                 enabled: document.getElementById('enableCustomDecor')?.checked || false,
                 text: document.getElementById('customDecorText')?.value || ''
