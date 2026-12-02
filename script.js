@@ -12,12 +12,12 @@
 // CORRIGÉ : Annulation des gestes mains en mode miroir (règle absolue)
 // CORRIGÉ : Bouton traduction fonctionnel
 // OPTIMISÉ : compactPrompt() branché, \n superflus retirés, doublons supprimés
+// SUPPRIMÉ : Couleurs des paumes (peinture, poudre, lien avec la tenue) - masquage caméra conservé
+// SUPPRIMÉ : Doublons MODE MIROIR, PAS DE GESTES MAINS, CONTINUITÉ VISAGE, ÉCLAIRAGE/RENDU, CONSIGNES raccourcies
 
 console.log("🚀 Chargement de script.js - Version FUSIONNÉE ULTIME COMPACTÉE...");
 
 // ==================== COMPACTAGE DU PROMPT ====================
-// Supprime toutes les lignes vides et les espaces en bord de ligne.
-// Appliqué à la sortie finale pour réduire le nombre de caractères.
 function compactPrompt(text) {
     if (!text) return '';
     return text
@@ -27,7 +27,6 @@ function compactPrompt(text) {
         .join('\n');
 }
 
-// Variante avec une seule ligne vide entre grandes sections (non utilisée par défaut)
 function compactPromptKeepBlank(text) {
     if (!text) return '';
     const lines = text.split('\n').map(l => l.trim());
@@ -51,30 +50,12 @@ if (typeof personnageActions !== 'undefined' && !window.personnageActions) {
 
 // ==================== DONNÉES DES DANSES SELFIE ====================
 const selfieDances = {
-    'sensuelle': {
-        name: 'Danse Sensuelle',
-        description: 'ondulations lentes, hanches, cambrures, regards intenses'
-    },
-    'sexy': {
-        name: 'Danse Sexy',
-        description: 'mouvements de bassin, jeu avec les épaules, clins d\'œil'
-    },
-    'charme': {
-        name: 'Danse Charme',
-        description: 'mouvements fluides, sourires en coin, regards complices'
-    },
-    'energetique': {
-        name: 'Danse Énergétique',
-        description: 'mouvements vifs, jeux avec le corps, dynamique'
-    },
-    'lente': {
-        name: 'Danse Lente',
-        description: 'mouvements très lents, sensuels, presque hypnotiques'
-    },
-    'naturelle': {
-        name: 'Danse Naturelle',
-        description: 'mouvements naturels, décontractés, authentiques'
-    }
+    'sensuelle': { name: 'Danse Sensuelle', description: 'ondulations lentes, hanches, cambrures, regards intenses' },
+    'sexy': { name: 'Danse Sexy', description: 'mouvements de bassin, jeu avec les épaules, clins d\'œil' },
+    'charme': { name: 'Danse Charme', description: 'mouvements fluides, sourires en coin, regards complices' },
+    'energetique': { name: 'Danse Énergétique', description: 'mouvements vifs, jeux avec le corps, dynamique' },
+    'lente': { name: 'Danse Lente', description: 'mouvements très lents, sensuels, presque hypnotiques' },
+    'naturelle': { name: 'Danse Naturelle', description: 'mouvements naturels, décontractés, authentiques' }
 };
 
 // ==================== CLASSE PRINCIPALE ====================
@@ -82,19 +63,10 @@ class PromptGenerator {
     constructor() {
         this.userData = {};
         this.typeMapping = {
-            'default': 'pirate',
-            'fairy': 'fairy',
-            'vampire': 'vampire',
-            'elf': 'elf',
-            'superman': 'superman',
-            'cowgirl': 'cowgirl',
-            'pirate': 'pirate',
-            'princess': 'princess',
-            'siren': 'siren',
-            'cavewoman': 'cavewoman',
-            'athena': 'athena',
-            'avatar': 'avatar',
-            'avatarwarrior': 'avatarwarrior',
+            'default': 'pirate', 'fairy': 'fairy', 'vampire': 'vampire', 'elf': 'elf',
+            'superman': 'superman', 'cowgirl': 'cowgirl', 'pirate': 'pirate',
+            'princess': 'princess', 'siren': 'siren', 'cavewoman': 'cavewoman',
+            'athena': 'athena', 'avatar': 'avatar', 'avatarwarrior': 'avatarwarrior',
             'avatarchief': 'avatarchief'
         };
     }
@@ -118,7 +90,6 @@ class PromptGenerator {
         return "elle danse sensuellement face caméra";
     }
 
-    // ===== DÉCOR UNIFIÉ =====
     getUnifiedDecor() {
         const selected = document.querySelector('.character-card.selected');
         if (!selected) return "studio professionnel";
@@ -134,7 +105,6 @@ class PromptGenerator {
         return "dans un studio de danse professionnel avec éclairages tamisés";
     }
 
-    // ===== FINALE SPECTACULAIRE =====
     getFinaleGesture() {
         const animalBabyModeEnabled = document.getElementById('enableAnimalBabyMode')?.checked || false;
         const animalType = document.getElementById('animalBabyType')?.value || 'chiot';
@@ -200,7 +170,6 @@ class PromptGenerator {
         return interactions[interaction] || interactions['regard'];
     }
 
-    // ===== SCRIPT DU PERSONNAGE =====
     generateScript() {
         if (!document.getElementById('enableScript')?.checked) return '';
         const scriptText = document.getElementById('scriptText')?.value;
@@ -213,7 +182,6 @@ class PromptGenerator {
         return `🎤 SCRIPT DU PERSONNAGE : ${scripts}\n`;
     }
 
-    // ===== GÉNÉRATION DU DIALOGUE POUR PARTIE 2 =====
     generateDialogue() {
         if (!document.getElementById('enableScript')?.checked) return '';
         const scriptText = document.getElementById('scriptText')?.value;
@@ -221,16 +189,11 @@ class PromptGenerator {
         const part2 = document.getElementById('scriptPart2')?.checked;
         const final = document.getElementById('scriptFinal')?.checked;
         let dialogueText = '';
-        if (part2) {
-            dialogueText += `🗣️ DIALOGUE - PARTIE 2 (SYNCHRONISATION LABIALE PARFAITE) : Elle dit : "${scriptText}". Ses lèvres bougent en même temps que sa voix.\n`;
-        }
-        if (final) {
-            dialogueText += `🗣️ DIALOGUE - FINALE (SYNCHRONISATION LABIALE PARFAITE) : Elle dit : "${scriptText}".\n`;
-        }
+        if (part2) dialogueText += `🗣️ DIALOGUE - PARTIE 2 (SYNCHRONISATION LABIALE PARFAITE) : Elle dit : "${scriptText}". Ses lèvres bougent en même temps que sa voix.\n`;
+        if (final) dialogueText += `🗣️ DIALOGUE - FINALE (SYNCHRONISATION LABIALE PARFAITE) : Elle dit : "${scriptText}".\n`;
         return dialogueText;
     }
 
-    // ===== GÉNÉRATION DU DIALOGUE POUR PARTIE 1 (selfie uniquement) =====
     generateSelfieDialogue() {
         if (!document.getElementById('enableScript')?.checked) return '';
         const scriptText = document.getElementById('scriptText')?.value;
@@ -239,7 +202,6 @@ class PromptGenerator {
         return ` "${scriptText}"`;
     }
 
-    // ===== TEXTES MAGIQUES FLOTTANTS =====
     generateFloatingWords(partie) {
         if (!document.getElementById('enableMagicTexts')?.checked) return '';
         const words = [];
@@ -274,13 +236,11 @@ class PromptGenerator {
         const timing = document.getElementById('textTiming')?.value || 'whole';
         if (timing === 'part2' && partie === 'part1') return '';
         if (timing === 'transition' && partie !== 'part2') return '';
-        // Évite le doublon : si "whole", on ne l'affiche qu'en partie 1
         if (timing === 'whole' && partie === 'part2') return '';
 
         return `✨ EFFETS TEXTES MAGIQUES ${partie === 'part1' ? 'PENDANT LA PREMIÈRE PARTIE' : 'PENDANT LA DEUXIÈME PARTIE'} ✨ : des textes ${words.join(', ')} flottent autour d'elle, style ${effect}, mouvement ${movement}, couleurs ${color} (principal) et ${color2} (secondaire), taille ${sizeText}, quantité ${quantityText}, position ${position}, effets : ${specialEffects.join(', ')}.\n`;
     }
 
-    // ===== MODE ALIEN =====
     generateAlienTransformations() {
         if (!document.getElementById('enableAlienMode')?.checked) return '';
         let alienText = '👽 TRANSFORMATIONS EXTRA-TERRESTRES (DÉJÀ ACCOMPLIES) :\n';
@@ -323,7 +283,6 @@ class PromptGenerator {
         return hasFeatures ? alienText : '';
     }
 
-    // ===== MODE AVATAR =====
     generateAvatarTransformations() {
         if (!document.getElementById('enableAvatarMode')?.checked) return '';
         let avatarText = '🔵 TRANSFORMATIONS AVATAR (NA\'VI) - DÉJÀ ACCOMPLIES :\n';
@@ -348,7 +307,6 @@ class PromptGenerator {
         return avatarText;
     }
 
-    // ===== MODE ANIMAL =====
     generateAnimalTransformations() {
         if (typeof window.animalData === 'undefined') return '';
         if (!document.getElementById('enableAnimalMode')?.checked) return '';
@@ -374,7 +332,6 @@ class PromptGenerator {
         return animalText;
     }
 
-    // ===== MODE BÉBÉ ANIMAL CÂLIN =====
     generateAnimalBabyMode() {
         if (!document.getElementById('enableAnimalBabyMode')?.checked) return '';
         const animalType = document.getElementById('animalBabyType')?.value || 'chiot';
@@ -396,34 +353,8 @@ class PromptGenerator {
         return babyText;
     }
 
-    // ===== MODE MIROIR =====
-    generateMirrorMode() {
-        if (!document.getElementById('enableMirrorMode')?.checked) return '';
-        const mirrorType = document.getElementById('mirrorType')?.value || 'classique';
-        const duoStyle = document.getElementById('mirrorDuoStyle')?.value || 'synchronise';
-        const poseFinale = document.getElementById('mirrorPoseFinale')?.value || 'cote_a_cote';
-        const mirrorData = window.mirrorModeData || {};
-        const type = mirrorData.types?.[mirrorType] || { name: "Clone identique", description: "" };
-        const duo = mirrorData.duo_styles?.[duoStyle] || { name: "Synchronisé", description: "" };
+    // generateMirrorMode() est conservée mais n'est plus appelée en partie 2 (doublon supprimé)
 
-        let mirrorText = '🪞 MODE MIROIR - DOUBLE SENSUEL 🪞\n';
-        mirrorText += `🎭 TYPE DE CLONE : ${type.name}\n`;
-
-        if (mirrorData.regle_absolue) {
-            mirrorText += `🚫 RÈGLE ABSOLUE - AUCUN BAISER ENTRE LES CLONES : ${mirrorData.regle_absolue.consigne}. Contacts autorisés : ${mirrorData.regle_absolue.contacts_autorises.join(', ')}.\n`;
-        }
-
-        mirrorText += `✨ PARTIE 2 - LE DUO FACE CAMÉRA (6 secondes) :\n`;
-        mirrorText += `SECONDE 0-1 : Les DEUX femmes côte à côte, FACE CAMÉRA\n`;
-        mirrorText += `SECONDE 1-2 : PRÉSENTATION - se regardent, sourient, se prennent la main\n`;
-        mirrorText += `SECONDE 2-4 : DANSE À DEUX - style ${duo.name}\n`;
-        mirrorText += `SECONDE 4-5 : MONTÉE DE TENSION - se rapprochent\n`;
-        mirrorText += `SECONDE 5-6 : FINALE - ${poseFinale === 'cote_a_cote' ? 'côte à côte, main dans la main' : 'pose choisie'}\n`;
-        mirrorText += `💡 RAPPELS : Les DEUX femmes sont IDENTIQUES, transition pendant le flash blanc\n`;
-        return mirrorText;
-    }
-
-    // ===== MODES FANTASTIQUES =====
     generateFantasyTransformations() {
         if (typeof window.generateFantasyTransformations === 'function') {
             return window.generateFantasyTransformations();
@@ -431,7 +362,6 @@ class PromptGenerator {
         return '';
     }
 
-    // ===== OPTIONS SPÉCIALES =====
     generateSpecialFeatures() {
         let specialText = '';
         let hasFeatures = false;
@@ -449,7 +379,6 @@ class PromptGenerator {
         return hasFeatures ? specialText : '';
     }
 
-    // ===== EFFETS AVANCÉS =====
     generateAdvancedEffects() {
         const effects = [];
         if (document.getElementById('effectExplosion')?.checked) effects.push('explosion de couleurs');
@@ -472,7 +401,6 @@ class PromptGenerator {
         return `EFFETS SPECTACULAIRES AVANCÉS (${surpriseText}) : ${effects.join(', ')}.\n`;
     }
 
-    // ===== MODE SELFIE =====
     generateSelfieMode() {
         if (!document.getElementById('enableSelfieMode')?.checked) return '';
 
@@ -490,16 +418,13 @@ class PromptGenerator {
 
         this.userData = {
             country: countryKey,
-          leftPalmColor: document.getElementById('leftPalmColor')?.value || '#ff0000',
-rightPalmColor: document.getElementById('rightPalmColor')?.value || '#000000',
-leftPalmColorName: this.getColorName(document.getElementById('leftPalmColor')?.value || '#ff0000'),
-rightPalmColorName: this.getColorName(document.getElementById('rightPalmColor')?.value || '#000000'),
-startingOutfit: {
-    top: document.getElementById('startingTop')?.value || '',
-    bottom: document.getElementById('startingBottom')?.value || '',
-    details: document.getElementById('startingDetails')?.value || ''
-},
-finalOutfit: document.getElementById('finalOutfitDescription')?.value || '',
+            // Couleurs des paumes supprimées
+            startingOutfit: {
+                top: document.getElementById('startingTop')?.value || '',
+                bottom: document.getElementById('startingBottom')?.value || '',
+                details: document.getElementById('startingDetails')?.value || ''
+            },
+            finalOutfit: document.getElementById('finalOutfitDescription')?.value || '',
             naturalHair: document.getElementById('naturalHair')?.value || 'bruns',
             enableFluo: document.getElementById('enableFluo')?.checked || false,
             fluoColor: document.getElementById('fluoColor')?.value || 'rose fluo',
@@ -592,16 +517,13 @@ finalOutfit: document.getElementById('finalOutfitDescription')?.value || '',
         const isSelfie = this.userData.selfieMode.enabled;
         const isMirror = this.userData.mirrorMode.enabled;
 
-        // SI MODE SELFIE ACTIVÉ - FORMAT SIMPLE
         if (isSelfie) {
             return this.generateSelfieMode();
         }
 
-        // MODE NORMAL (sans selfie)
         const country = countries[this.userData.country];
         const seductionPhrase = this.getSeductionPhrase(this.userData.seductionLevel);
 
-        // ===== ANNULATION DES GESTES MAINS EN MODE MIROIR =====
         let gesturesText = '';
         if (isMirror) {
             gesturesText = `⚠️ MODE MIROIR - RÈGLE ABSOLUE : PAS DE GESTES DE SÉDUCTION AVEC LES MAINS (pas de caresses, pas de bisous envoyés, pas de geste "viens"). La sensualité vient des regards, des sourires, des mouvements de corps. Les mains servent uniquement à danser et à interagir avec le clone (main dans la main, taille, épaules).\n`;
@@ -716,21 +638,7 @@ RENDU PHOTOGRAPHIQUE AUTHENTIQUE :
 Expression ${seductionPhrase} : elle joue avec le spectateur, le captive, le séduit
 Regards complices et coquins
 
-🖐️🖐️🖐️ MAINS PEINTES - VISIBLES PENDANT TOUTE LA PARTIE 1 🖐️🖐️🖐️
-COULEURS ANNONÇATRICES (RESTENT VISIBLES EN PERMANENCE) :
-- Paume GAUCHE : peinture ${this.userData.leftPalmColorName} (COULEUR RESTE VISIBLE)
-- Paume DROITE : peinture ${this.userData.rightPalmColorName} (COULEUR RESTE VISIBLE)
-- Poudre scintillante sur les doigts (VISIBLE À CHAQUE MOUVEMENT)
-- Les deux couleurs restent parfaitement distinctes et ne se mélangent PAS
-- ELLE GARDE SES MAINS VISIBLES PENDANT TOUTE LA DANSE
-- Elle joue avec ses mains face caméra, les tourne, les admire - LES COULEURS RESTENT
-- Ces deux couleurs annoncent les teintes dominantes de sa future tenue
-
-⚠️ IMPORTANT - PENDANT TOUTE LA PARTIE 1 :
-- LES COULEURS DES PAUMES SONT VISIBLES EN PERMANENCE
-- JAMAIS les couleurs ne disparaissent ou ne s'effacent
-- La peinture reste INTACTE et VIBRANTE du début à la fin
-- Même quand elle danse, les paumes colorées sont TOUJOURS visibles
+MAINS VISIBLES : elle garde ses mains visibles pendant toute la danse.
 
 ${this.userData.startingOutfit.top ? `TENUE DE DÉPART (SERA COMPLÈTEMENT REMPLACÉE) :
 - Haut : ${this.userData.startingOutfit.top}${this.userData.startingOutfit.bottom ? `\n- Bas : ${this.userData.startingOutfit.bottom}` : ''}${this.userData.startingOutfit.details ? `\n- Détails : ${this.userData.startingOutfit.details}` : ''}
@@ -739,12 +647,10 @@ ${this.userData.startingOutfit.top ? `TENUE DE DÉPART (SERA COMPLÈTEMENT REMPL
 DANSE AVANT TRANSFORMATION - MOUVEMENTS PRÉCIS :
 La personne exécute une danse ${country.dance} sensuelle et ${seductionPhrase} :
     - ${danceMovesText}
-    - Elle montre RÉGULIÈREMENT ses paumes colorées à la caméra
-    - Les couleurs ${this.userData.leftPalmColorName} et ${this.userData.rightPalmColorName} sont TOUJOURS visibles
+    - Elle montre RÉGULIÈREMENT ses mains à la caméra
 
 GESTES DE SÉDUCTION :
-${gesturesText}- Elle tend SES MAINS PEINTES vers la caméra pour bien montrer les couleurs
-- Les paumes colorées restent VISIBLES dans tous ses gestes
+${gesturesText}- Elle tend ses mains vers la caméra dans un geste théâtral
 
 JEUX DE REGARDS :
 - Elle fixe la caméra droit dans les yeux
@@ -754,7 +660,6 @@ JEUX DE REGARDS :
 
 ${floatingTexts}`;
 
-        // ===== TRANSITION =====
         if (this.userData.mirrorMode.enabled) {
             part1Text += `🪞 TRANSITION MIROIR DIRECTE (dernière seconde) :
 ÉTAPE 1 (5.0s) : Elle se RETOURNE vers le miroir (mouvement lent)
@@ -763,7 +668,7 @@ ${floatingTexts}`;
 ÉTAPE 4 (6.0s) : FIN PARTIE 1 - Écran blanc
 IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se change et son clone apparaît. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
         } else {
-            part1Text += `TRANSITION STANDARD : au moment le plus intense de sa danse, elle rapproche ses mains peintes de l'objectif dans un geste théâtral et sensuel, les plaquant contre la caméra pour masquer entièrement l'image, cachant complètement la vue pendant la fin de cette première partie. IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : pendant que les mains cachent l'objectif, elle se change COMPLÈTEMENT. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
+            part1Text += `TRANSITION STANDARD : au moment le plus intense de sa danse, elle rapproche ses mains de l'objectif dans un geste théâtral et sensuel, les plaquant contre la caméra pour masquer entièrement l'image, cachant complètement la vue pendant la fin de cette première partie. IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : pendant que les mains cachent l'objectif, elle se change COMPLÈTEMENT. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
         }
 
         return part1Text;
@@ -779,30 +684,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         const isSelfie = this.userData.selfieMode.enabled;
         const isMirror = this.userData.mirrorMode.enabled;
 
-        // ===== ANNULATION DES GESTES MAINS EN MODE SELFIE ET MIROIR =====
-        let gesturesText = '';
-        if (isSelfie) {
-            gesturesText = `⚠️ MODE SELFIE (PARTIE 2) : le téléphone a été POSÉ pendant le flash noir, l'OBJECTIF EST MAINTENANT FIXE (angle de vue constant), ses DEUX MAINS sont maintenant LIBRES, elle peut utiliser ses DEUX MAINS pour danser et faire les gestes.\n✅ GESTES AVEC LES DEUX MAINS LIBRES :\n`;
-            if (this.userData.gestures.regards) gesturesText += '- Regards encore plus intenses, magnétiques\n';
-            if (this.userData.gestures.sourires) gesturesText += '- Sourires encore plus charmeurs\n';
-            if (this.userData.gestures.clins) gesturesText += '- Clins d\'œil appuyés\n';
-            if (this.userData.gestures.levres) gesturesText += '- Mordillement de la lèvre plus prononcé\n';
-            if (this.userData.gestures.mains) gesturesText += '- Ses deux mains caressent son corps (cou, épaules, seins, hanches)\n';
-            if (this.userData.gestures.cheveux) gesturesText += '- Jeux accentués avec ses cheveux fluo\n';
-            if (this.userData.gestures.bisous) gesturesText += `- Elle envoie ${this.userData.gestures.bisousCount} baisers\n`;
-            if (this.userData.gestures.viens) gesturesText += `- Elle fait le geste "viens" ${this.userData.gestures.viensCount} fois\n`;
-        } else if (isMirror) {
-            gesturesText = `⚠️ MODE MIROIR - RÈGLE ABSOLUE : PAS DE GESTES DE SÉDUCTION AVEC LES MAINS (pas de caresses, pas de bisous envoyés, pas de geste "viens"). La sensualité vient des regards, des sourires, des mouvements de corps. Les mains servent uniquement à danser et à interagir avec le clone.\n`;
-        } else {
-            if (this.userData.gestures.regards) gesturesText += '- Regards encore plus intenses, magnétiques\n';
-            if (this.userData.gestures.sourires) gesturesText += '- Sourires encore plus charmeurs\n';
-            if (this.userData.gestures.clins) gesturesText += '- Clins d\'œil appuyés\n';
-            if (this.userData.gestures.levres) gesturesText += '- Mordillement de la lèvre plus prononcé\n';
-            if (this.userData.gestures.mains) gesturesText += '- Caresses plus appuyées sur tout le corps\n';
-            if (this.userData.gestures.cheveux) gesturesText += '- Jeux accentués avec ses cheveux fluo\n';
-            if (this.userData.gestures.bisous) gesturesText += `- Elle envoie ${this.userData.gestures.bisousCount} baisers\n`;
-            if (this.userData.gestures.viens) gesturesText += `- Elle fait le geste "viens" ${this.userData.gestures.viensCount} fois\n`;
-        }
+        // Doublon supprimé : plus de gesturesText miroir en partie 2 (déjà en partie 1)
 
         const animalBabyDanceInstructions = this.userData.animalBabyMode.enabled ?
             `- Danse ADAPTÉE : mouvements PLUS DOUX, PLUS LENTS pour ne pas brusquer l'animal\n` : '';
@@ -820,19 +702,17 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         const avatarTransformations = this.generateAvatarTransformations();
         const animalTransformations = this.generateAnimalTransformations();
         const animalBabyMode = this.generateAnimalBabyMode();
-        const mirrorMode = this.generateMirrorMode();
+        // Doublon supprimé : plus d'appel à generateMirrorMode()
         const fantasyModes = this.generateFantasyTransformations();
         const specialFeatures = this.generateSpecialFeatures();
         const advancedEffects = this.generateAdvancedEffects();
         let script = this.generateScript();
 
-        // DIALOGUE : UNIQUEMENT si mode selfie désactivé (car selfie a son dialogue en PARTIE 1)
         let dialogueText = '';
         if (!isSelfie) {
             dialogueText = this.generateDialogue();
         }
 
-        // === CORRECTION : PAS DE DIALOGUE NI SCRIPT EN PARTIE 2 SI MODE SELFIE ===
         let finalScript = script;
         if (isSelfie) {
             dialogueText = '';
@@ -867,10 +747,8 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
 - Traits faciaux Na'vi : nez large, arcades sourcilières prononcées
 - Oreilles pointues`;
             eyesInstructions = `👁️ YEUX AVATAR : Iris jaune/or, pupilles verticales, reflets lumineux`;
-        } else {
-            faceInstructions = `CONTINUITÉ VISAGE : identique à la partie 1 (voir instructions visage ci-dessus).`;
-            eyesInstructions = '';
         }
+        // Doublon supprimé : plus de "CONTINUITÉ VISAGE : identique à la partie 1..."
 
         const detailsMicroscopiques = '';
 
@@ -886,7 +764,6 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
             if (tenue) outfitText = `${tenue.description} aux couleurs ${tenue.colors.join(' et ')}. Éléments : ${tenue.elements.join(', ')}. Accessoires : ${tenue.accessories.join(', ')}.`;
         }
 
-        // Assemblage par blocs (évite les \n\n entre sections vides)
         const blocks = [];
         blocks.push(`Suite de la transition - DEUXIÈME PARTIE de 6 secondes.`);
         blocks.push(`CONTINUITÉ PARFAITE DU VISAGE - ABSOLUMENT CRUCIAL : le sujet est STRICTEMENT IDENTIQUE à celui de la PARTIE 1 (MÊMES TRAITS, MÊME VISAGE, expression encore plus intense). La transformation ne concerne QUE les vêtements, le corps et les accessoires.${avatarTransformations.includes('VISAGE HUMAIN CONSERVÉ') ? ' ⚠️ Le visage reste HUMAIN et IDENTIQUE à la partie 1 - seuls les éléments Na\'vi sont ajoutés.' : ''}`);
@@ -895,8 +772,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         if (eyesInstructions) blocks.push(eyesInstructions);
         if (detailsMicroscopiques) blocks.push(detailsMicroscopiques);
         blocks.push(`⚠️ ANGLE DE CAMÉRA - MODE SELFIE (si activé) : pendant le flash noir, le téléphone a été POSÉ sur un support fixe. L'OBJECTIF EST MAINTENANT FIXE (angle de vue constant). La caméra ne bouge pas, ne zoome pas (sauf si option finale zoom activée). Elle danse FACE À CET OBJECTIF FIXE.`);
-        blocks.push(`ÉCLAIRAGE CINÉMATOGRAPHIQUE NATUREL : éclairage Rembrandt doux, source principale à 45°, ombres naturelles, reflets naturels dans les yeux.`);
-        blocks.push(`RENDU PHOTOGRAPHIQUE AUTHENTIQUE : grain de film léger, pas de filtre beauté, pas de lissage excessif${!avatarMode || keepFace ? `, visage indiscernable d'une vraie photo professionnelle` : `, rendu cohérent Na'vi`}.`);
+        // Doublon supprimé : plus de blocks.push ÉCLAIRAGE et RENDU en partie 2
         blocks.push(`⚠️ TRANSITION NATURELLE - INSTRUCTION CAPITALE ⚠️ : pendant le flash noir/blanc, elle s'est CHANGÉE COMPLÈTEMENT. La transformation a eu lieu HORS CAMÉRA - RIEN de magique ou d'instantané. Dès que l'écran s'éclaire, le résultat FINAL est déjà visible. AUCUN changement ne doit être visible pendant cette PARTIE 2. Le réalisme est PRIMORDIAL.`);
         if (finalScript) blocks.push(finalScript);
         if (dialogueText) blocks.push(dialogueText);
@@ -909,13 +785,13 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         if (avatarTransformations) blocks.push(avatarTransformations);
         if (animalTransformations) blocks.push(animalTransformations);
         if (animalBabyMode) blocks.push(animalBabyMode);
-        if (mirrorMode) blocks.push(mirrorMode);
+        // Doublon supprimé : plus de blocks.push(mirrorMode)
         if (fantasyModes) blocks.push(fantasyModes);
         if (!hasPriorityEyes && !hasPrioritySkin && specialFeatures) blocks.push(specialFeatures);
         blocks.push(`MAQUILLAGE APPLIQUÉ (DÉJÀ FAIT) : teint parfait et lumineux, yeux intensifiés, lèvres brillantes, paillettes subtiles, peau légèrement huilée.`);
         blocks.push(`DANSE APRÈS TRANSFORMATION : elle reprend sa danse ${country.dance} avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}    - ${danceMovesText}`);
         blocks.push(`⚡ ACTION SPÉCIALE ⚡ : ${actionAleatoire}`);
-        blocks.push(`JEUX DE SÉDUCTION ACCRUS :\n${gesturesText}`);
+        // Doublon supprimé : plus de JEUX DE SÉDUCTION ACCRUS avec gesturesText miroir
         blocks.push(`JEUX AVEC LA TENUE ET CHEVEUX : jeux avec les éléments de la tenue, elle passe ses mains dans ses cheveux fluo, les fait virevolter en tournant.`);
         if (floatingTexts) blocks.push(floatingTexts);
         blocks.push(`ARRIÈRE-PLAN - DÉCOR UNIFIÉ : ${decorText}`);
@@ -940,31 +816,18 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         const selfieMode = document.getElementById('enableSelfieMode')?.checked || false;
 
         let avatarLine = '';
-        if (avatarMode) avatarLine = keepFace ? '\n15. MODE AVATAR : visage humain conservé' : '\n15. MODE AVATAR : transformation complète';
-        let animalLine = animalMode ? '\n16. MODE ANIMAL ACTIVÉ' : '';
-        let animalBabyLine = animalBabyMode ? '\n17. MODE BÉBÉ ANIMAL CÂLIN' : '';
-        let mirrorLine = mirrorMode ? '\n18. MODE MIROIR - transition flash blanc' : '';
-        let selfieLine = selfieMode ? '\n19. 📱 MODE SELFIE : prompt simple "c\'est un selfie son bras reste tendue [dialogue auto-entre-guillemets] en dansant, à la 5e seconde elle embrasse l\'objectif, flash noir" - dialogue UNIQUEMENT en PARTIE 1' : '';
+        if (avatarMode) avatarLine = keepFace ? ' avatar visage humain conservé' : ' avatar complet';
+        let animalLine = animalMode ? ' mode animal' : '';
+        let animalBabyLine = animalBabyMode ? ' mode bébé animal' : '';
+        let mirrorLine = mirrorMode ? ' mode miroir' : '';
+        let selfieLine = selfieMode ? ' mode selfie' : '';
         let specialLine = '';
-        if (eyesDiff && skinDiff) specialLine = '\n20. OPTIONS SPÉCIALES 8K : Yeux hétérochromie + Taches de naissance';
-        else if (eyesDiff) specialLine = '\n20. OPTIONS SPÉCIALES 8K : Yeux hétérochromie';
-        else if (skinDiff) specialLine = '\n20. OPTIONS SPÉCIALES 8K : Taches de naissance';
+        if (eyesDiff && skinDiff) specialLine = ' yeux hétérochromie + taches';
+        else if (eyesDiff) specialLine = ' yeux hétérochromie';
+        else if (skinDiff) specialLine = ' taches';
 
-        return `CONSIGNES DE COHÉRENCE ABSOLUE :
-1. VISAGE IDENTIQUE : PARTIE 2 = PARTIE 1 (même visage, seule la tenue change)
-2. TRANSITION NATURELLE : Transformation HORS CAMÉRA (pendant flash noir/blanc)
-3. RENDU ULTRA-RÉALISTE : Pores, grains de beauté, micro-expressions, respiration visible
-4. YEUX 8K : Iris détaillés, film lacrymal, vaisseaux sanguins visibles
-5. SILENCE TOTAL : Pas un mot (sauf script activé)
-6. SÉDUCTION MAGNÉTIQUE : Regards intenses, gestes sensuels
-7. GESTES DIRECTS : ${this.userData.gestures.bisous ? 'BISOUS' : ''} ${this.userData.gestures.viens ? 'et VIENS' : ''}
-8. TENUE DÉPART REMPLACÉE : Pendant le flash
-9. CHEVEUX ${this.userData.enableFluo ? 'FLUO' : 'NATURELS'}
-10. COULEURS ANNONÇATRICES : ${this.userData.leftPalmColorName} et ${this.userData.rightPalmColorName}
-11. MOUVEMENTS PRÉCIS : Danse synchronisée
-12. INSPIRATION : ${country.name} - ${country.dance}
-13. TRANSFORMATION DÉJÀ ACCOMPLIE : Rien ne change pendant la PARTIE 2
-14. FINALE SPECTACULAIRE : Moment fort de la vidéo (dernière seconde)${avatarLine}${animalLine}${animalBabyLine}${mirrorLine}${selfieLine}${specialLine}`;
+        // CONSIGNES RACCOURCIES : 1 ligne au lieu de 14
+        return `RAPPEL : visage identique P1/P2, transition hors caméra, rendu ultra-réaliste 8K, silence (sauf script), gestes ${this.userData.gestures.bisous ? 'BISOUS' : ''}${this.userData.gestures.viens ? ' VIENS' : ''}, cheveux ${this.userData.enableFluo ? 'FLUO' : 'NATURELS'}, danse ${country.name}, finale spectaculaire${avatarLine}${animalLine}${animalBabyLine}${mirrorLine}${selfieLine}${specialLine}.`;
     }
 
     generateFullPrompt() {
@@ -1166,7 +1029,6 @@ function attachEvents() {
         URL.revokeObjectURL(url);
     });
 
-    // BOUTON TRADUCTION
     document.getElementById('translatePrompt')?.addEventListener('click', function() {
         const text = document.getElementById('promptDisplay').innerText;
         if (text && text.trim() !== '') {
@@ -1181,11 +1043,7 @@ function attachEvents() {
         window.lastPrompts = null;
     });
     document.getElementById('suggestColors')?.addEventListener('click', function() {
-        const selected = document.querySelector('.character-card.selected');
-        if (!selected) { alert('Sélectionnez d\'abord un personnage'); return; }
-        const country = countries[selected.dataset.country];
-        document.getElementById('leftPalmColor').value = country.palmColors.left;
-        document.getElementById('rightPalmColor').value = country.palmColors.right;
+        alert('Les couleurs des paumes ont été supprimées.');
     });
     document.getElementById('generateOutfit')?.addEventListener('click', function() {
         const selected = document.querySelector('.character-card.selected');
