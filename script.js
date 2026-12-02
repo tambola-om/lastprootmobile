@@ -379,28 +379,21 @@ class PromptGenerator {
         return hasFeatures ? specialText : '';
     }
 
-    generateAdvancedEffects() {
-        const effects = [];
-        if (document.getElementById('effectExplosion')?.checked) effects.push('explosion de couleurs');
-        if (document.getElementById('effectTeleportation')?.checked) effects.push('téléportation');
-        if (document.getElementById('effectMirror')?.checked) effects.push('effet miroir');
-        if (document.getElementById('effectTimeLapse')?.checked) effects.push('accéléré puis ralenti');
-        if (document.getElementById('effectHologram')?.checked) effects.push('hologrammes');
-        if (document.getElementById('effectClone')?.checked) effects.push('clones');
-        if (document.getElementById('effectFeu')?.checked) effects.push('flammes');
-        if (document.getElementById('effectEau')?.checked) effects.push('vagues');
-        if (document.getElementById('effectGlace')?.checked) effects.push('cristaux de glace');
-        if (document.getElementById('effectEclairs')?.checked) effects.push('éclairs');
-        if (document.getElementById('effectPapillons')?.checked) effects.push('papillons');
-        if (document.getElementById('effectPlumes')?.checked) effects.push('plumes');
-        if (document.getElementById('effectLaser')?.checked) effects.push('lasers');
-        if (document.getElementById('effectBulles')?.checked) effects.push('bulles');
-        if (effects.length === 0) return '';
-        const surpriseLevel = document.getElementById('surpriseLevel')?.value || 7;
-        const surpriseText = surpriseLevel <= 3 ? 'surprise subtile' : surpriseLevel <= 6 ? 'effet wow' : surpriseLevel <= 8 ? 'explosion visuelle' : 'EXPÉRIENCE HALLUCINANTE';
-        return `EFFETS SPECTACULAIRES AVANCÉS (${surpriseText}) : ${effects.join(', ')}.\n`;
-    }
-
+generateAdvancedEffects() {
+    const effects = [];
+    if (document.getElementById('effectFeu')?.checked) effects.push('flammes');
+    if (document.getElementById('effectEau')?.checked) effects.push('vagues');
+    if (document.getElementById('effectGlace')?.checked) effects.push('cristaux de glace');
+    if (document.getElementById('effectEclairs')?.checked) effects.push('éclairs');
+    if (document.getElementById('effectPapillons')?.checked) effects.push('papillons');
+    if (document.getElementById('effectPlumes')?.checked) effects.push('plumes');
+    if (document.getElementById('effectLaser')?.checked) effects.push('lasers');
+    if (document.getElementById('effectBulles')?.checked) effects.push('bulles');
+    if (effects.length === 0) return '';
+    const surpriseLevel = document.getElementById('surpriseLevel')?.value || 7;
+    const surpriseText = surpriseLevel <= 3 ? 'surprise subtile' : surpriseLevel <= 6 ? 'effet wow' : surpriseLevel <= 8 ? 'explosion visuelle' : 'EXPÉRIENCE HALLUCINANTE';
+    return `EFFETS SPÉCIAUX (${surpriseText}) : ${effects.join(', ')}.\n`;
+}
     generateSelfieMode() {
         if (!document.getElementById('enableSelfieMode')?.checked) return '';
 
@@ -719,15 +712,6 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
             finalScript = '';
         }
 
-        const baseEffects = [];
-        if (document.getElementById('effectConfettis')?.checked) baseEffects.push('confettis');
-        if (document.getElementById('effectPoudre')?.checked) baseEffects.push('poudre scintillante');
-        if (document.getElementById('effectPétales')?.checked) baseEffects.push('pluie de pétales');
-        if (document.getElementById('effectFumee')?.checked) baseEffects.push('fumée légère');
-        if (document.getElementById('effectLumières')?.checked) baseEffects.push('lumières colorées');
-        if (document.getElementById('effectPaillettes')?.checked) baseEffects.push('paillettes');
-        const baseEffectsText = baseEffects.length > 0 ? baseEffects.join(', ') : 'poudre scintillante';
-
         const avatarMode = document.getElementById('enableAvatarMode')?.checked || false;
         const keepFace = document.getElementById('avatarKeepFace')?.checked || false;
 
@@ -796,7 +780,6 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         if (floatingTexts) blocks.push(floatingTexts);
         blocks.push(`ARRIÈRE-PLAN - DÉCOR UNIFIÉ : ${decorText}`);
         if (advancedEffects) blocks.push(advancedEffects);
-        blocks.push(`EFFETS SPECTACULAIRES DE BASE : au moment où l'écran s'éclaire après le flash, explosion de ${baseEffectsText}.`);
         blocks.push(`🎬 FINALE SPECTACULAIRE (dernière seconde de la PARTIE 2) :\n⏱️ CHRONOLOGIE : SECONDES 1 à 5 danse intense, SECONDE 5 à 6 ${finale}\n🎯 INTERACTION DIRECTE : ${publicInteraction}, elle danse POUR le spectateur\n📸 MAINTIEN DE POSE (${document.getElementById('finalMaintien')?.value || '2'}s) : corps figé mais VISAGE VIVANT, yeux parcourent l'écran, respiration AMPLE, sourire ${document.getElementById('finalEmotion')?.value || 'satisfaite'}`);
         blocks.push(`CAMÉRA ET ÉCLAIRAGE : caméra statique (angle fixe si mode selfie), éclairage cinématographique chaleureux, spot sur elle pendant le finale.`);
         blocks.push(`RAPPEL ULTIME : transformation DÉJÀ TERMINÉE, AUCUNE métamorphose visible, le réalisme est ABSOLUMENT CRUCIAL, la FINALE doit être PARFAITE.`);
